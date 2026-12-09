@@ -2,14 +2,16 @@
 #include "stale.h"
 
 Gracz::Gracz(Wektor pozycja, Wektor predkosc, float szer_gr, float wys_gr, float pr_skok): 
-pozycja_(pozycja), predkosc_(predkosc), szerokosc_gracza_(szer_gr), wysokosc_gracza_(wys_gr), predkosc_skoku_(pr_skok) {}
+pozycja_(pozycja), predkosc_(predkosc), szerokosc_gracza_(szer_gr), wysokosc_gracza_(wys_gr), predkosc_skoku_(pr_skok), poprzednia_pozycja_(pozycja) {}
 
 Wektor Gracz::pozycja() const {return pozycja_;}
 Wektor Gracz::predkosc() const {return predkosc_;}
 float Gracz::szerokosc() const {return szerokosc_gracza_;}
 float Gracz::wysokosc() const {return wysokosc_gracza_;}
+Wektor Gracz::poprzednia_pozycja() const {return poprzednia_pozycja_;}
 
 void Gracz::aktualizuj(float dt, const stan_sterowania& sterowanie){
+    poprzednia_pozycja_ = pozycja_;
     if (sterowanie.lewo == true && sterowanie.prawo == false){
         predkosc_.x =  -predkosc_pozioma;
     }
