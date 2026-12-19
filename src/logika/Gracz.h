@@ -21,5 +21,7 @@ class Gracz {
        float szerokosc() const;
        float wysokosc() const;
        Wektor poprzednia_pozycja() const;
+
+       void zawin_poziomo(float szerokosc_ekranu);
 };
 

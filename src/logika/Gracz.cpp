@@ -34,4 +34,11 @@ void Gracz::odbij(){
     predkosc_.y = -predkosc_skoku_;
 }
 
-
+void Gracz::zawin_poziomo(float szerokosc_ekranu){
+    if(pozycja_.x + szerokosc_gracza_ < 0){
+        pozycja_.x = szerokosc_ekranu;
+    }
+    if(pozycja_.x > szerokosc_ekranu){
+        pozycja_.x = -szerokosc_gracza_;
+    }
+}

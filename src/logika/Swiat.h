@@ -12,7 +12,7 @@ class Swiat{
 
         float szerokosc_ekranu_;
         float wysokosc_ekranu_;
-        float gorna_krawedz_widoku_;          
+        float gorna_krawedz_widoku_;        
         float najwyzsze_y_gracza_;           
         float poczatkowe_y_gracza_;           
         bool koniec_gry_;
