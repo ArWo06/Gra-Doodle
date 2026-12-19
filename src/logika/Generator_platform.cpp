@@ -1,8 +1,8 @@
 #include "Generator_platform.h"
 #include "stale.h"
 
-Generator_platform::Generator_platform(float szerokosc_ekranu, float szerokosc_platformy, float wysokosc_platformy, 
-    float predkosc_skoku, Wektor pozycja_startowa, unsigned int ziarno) 
+Generator_platform::Generator_platform(float szerokosc_ekranu, float szerokosc_platformy, float wysokosc_platformy,
+                                       float predkosc_skoku, Wektor pozycja_startowa, unsigned int ziarno)
     : szerokosc_ekranu_(szerokosc_ekranu), szerokosc_platformy_(szerokosc_platformy), wysokosc_platformy_(wysokosc_platformy), ostatnie_x_(pozycja_startowa.x), ostatnie_y_(pozycja_startowa.y), los_(ziarno)
 {
 

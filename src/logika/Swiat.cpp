@@ -2,18 +2,17 @@
 #include "Kolizje.h"
 #include "stale.h"
 #include "math.h"
-#include <algorithm>
 #include <utility>
 
 Swiat::Swiat(float szerokosc_ekranu, float wysokosc_ekranu, unsigned int ziarno)
- :   gracz_(Wektor{220.f, 610.f}, Wektor{0.f, 0.f}, 40.f, 40.f, 800.f),
+ :   gracz_(Wektor{220.f, 610.f}, Wektor{0.f, 0.f}, szerokosc_gracza, wysokosc_gracza,predkosc_skoku ),
  platformy_(),
- generator_(szerokosc_ekranu, 80.f, 15.f, 800.f, Wektor{200.f, 650.f}, ziarno),
+ generator_(szerokosc_ekranu, szerokosc_platformy, wysokosc_platformy, predkosc_skoku, Wektor{160.f, 580.f}, ziarno),
  szerokosc_ekranu_(szerokosc_ekranu),
 wysokosc_ekranu_(wysokosc_ekranu),
 gorna_krawedz_widoku_(0.f),
-najwyzsze_y_gracza_(610.f),
-poczatkowe_y_gracza_(610.f),
+najwyzsze_y_gracza_(540.f),
+poczatkowe_y_gracza_(540.f),
 koniec_gry_(false)
 
 

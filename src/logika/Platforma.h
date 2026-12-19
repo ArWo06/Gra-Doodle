@@ -8,7 +8,7 @@ class Platforma {
         Wektor pozycja_;
         float szerokosc_;
         float wysokosc_;
-
+        
     public:
         Platforma(Wektor pozycja, float szerokosc, float wysokosc);
         virtual ~Platforma() = default;
