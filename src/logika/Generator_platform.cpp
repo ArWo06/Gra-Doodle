@@ -1,6 +1,7 @@
 #include "Generator_platform.h"
 #include "stale.h"
-
+#include "Platforma_sprezyna.h"
+#include "Platforma_krucha.h"
 Generator_platform::Generator_platform(float szerokosc_ekranu, float szerokosc_platformy, float wysokosc_platformy,
                                        float predkosc_skoku, Wektor pozycja_startowa, unsigned int ziarno)
     : szerokosc_ekranu_(szerokosc_ekranu), szerokosc_platformy_(szerokosc_platformy), wysokosc_platformy_(wysokosc_platformy), ostatnie_x_(pozycja_startowa.x), ostatnie_y_(pozycja_startowa.y), los_(ziarno)
@@ -57,7 +58,24 @@ Lista_platform Generator_platform::generuj(float do_y)
 
         pozycja.x = nowe_x;
         pozycja.y = nowe_y;
-        platformy.push_back(std::make_unique<Platforma>(pozycja, szerokosc_platformy_, wysokosc_platformy_));
+
+        float los_rodzaju = losuj(0.f, 1.f);
+        std::unique_ptr<Platforma> platforma;
+
+        if (los_rodzaju < szansa_sprezyny)
+        {
+            platforma = std::make_unique<Platforma_sprezyna>(pozycja, szerokosc_platformy_, wysokosc_platformy_);
+        }
+        else if (los_rodzaju < szansa_sprezyny + szansa_kruchej)
+        {
+            platforma = std::make_unique<Platforma_krucha>(pozycja, szerokosc_platformy_, wysokosc_platformy_);
+        }
+        else
+        {
+            platforma = std::make_unique<Platforma>(pozycja, szerokosc_platformy_, wysokosc_platformy_);
+        }
+
+        platformy.push_back(std::move(platforma));
 
         ostatnie_x_ = nowe_x;
         ostatnie_y_ = nowe_y;

@@ -14,3 +14,15 @@ constexpr float wysokosc_gracza = 40.f;
 constexpr float predkosc_skoku = 800.f;
 constexpr float szerokosc_platformy = 80.f;
 constexpr float wysokosc_platformy = 15.f;
+
+constexpr float odstep_startu_od_dolu = 60.f;
+constexpr float x_platformy_startowej = (szerokosc_ekranu - szerokosc_platformy) / 2;
+constexpr float y_platformy_startowej = wysokosc_ekranu - odstep_startu_od_dolu;
+constexpr float x_gracza_startowego = x_platformy_startowej + (szerokosc_platformy - szerokosc_gracza) / 2;
+constexpr float y_gracza_startowego = y_platformy_startowej - wysokosc_gracza;
+
+constexpr float mnoznik_sprezyny = 1.5f;
+constexpr float szansa_sprezyny = 0.1f;
+constexpr float szansa_kruchej = 0.2f;
+
+constexpr float rozmiar_kratki = 20.f;

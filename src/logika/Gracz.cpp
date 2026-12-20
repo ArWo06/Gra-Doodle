@@ -30,8 +30,8 @@ void Gracz::aktualizuj(float dt, const stan_sterowania& sterowanie){
 
 }
 
-void Gracz::odbij(){
-    predkosc_.y = -predkosc_skoku_;
+void Gracz::odbij(float mnoznik){
+    predkosc_.y = -predkosc_skoku_ * mnoznik;
 }
 
 void Gracz::zawin_poziomo(float szerokosc_ekranu){

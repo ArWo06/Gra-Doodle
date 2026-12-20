@@ -14,7 +14,7 @@ class Gracz {
        Gracz(Wektor pozycja, Wektor predkosc, float szer_gr, float wys_gr, float pr_skok);
 
        void aktualizuj(float dt, const stan_sterowania& sterowanie);
-       void odbij();
+       void odbij(float mnoznik = 1.f);
 
        Wektor pozycja() const;
        Wektor predkosc() const;
