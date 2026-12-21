@@ -60,7 +60,7 @@ void Rysowanie::rysuj_platformy(sf::RenderWindow& okno, const Swiat& swiat) cons
 
             case Rodzaj_platformy::krucha:
                 rysuj_prostokat(okno, x, y, szer, wys, sf::Color(170, 120, 80), sf::Color(100, 60, 30));
-                // dwa pęknięcia: ciemne pionowe paski (obrys 0, bo są za wąskie na obrys)
+                // dwa pęknięcia: ciemne pionowe paski
                 rysuj_prostokat(okno, x + 0.30f * szer, y, 3.f, wys, sf::Color(100, 60, 30), sf::Color(100, 60, 30), 0.f);
                 rysuj_prostokat(okno, x + 0.65f * szer, y, 3.f, wys, sf::Color(100, 60, 30), sf::Color(100, 60, 30), 0.f);
                 break;
@@ -82,6 +82,8 @@ okno.draw(ksztalt);
 
 void Rysowanie::rysuj_tlo(sf::RenderWindow& okno, const Swiat& swiat) const{
     const sf::Color kolor_linii(190, 215, 235);
+
+    // Logika rysowania linii tła
     sf::VertexArray linie(sf::PrimitiveType::Lines);
 
         float przesuniecie = std::fmod(-swiat.gorna_krawedz_widoku(), rozmiar_kratki);

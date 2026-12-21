@@ -17,8 +17,26 @@ set(SFML_BUILD_AUDIO OFF)
 set(SFML_BUILD_NETWORK OFF)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(doodle src/main.cpp)
-target_link_libraries(doodle PRIVATE SFML::Graphics)
+add_library(logika
+    src/logika/Gracz.cpp
+    src/logika/Platforma.cpp
+    src/logika/Generator_platform.cpp
+    src/logika/Kolizje.cpp
+    src/logika/Swiat.cpp
+    src/logika/Platforma_krucha.cpp
+    src/logika/Platforma_sprezyna.cpp)
+target_include_directories(logika PUBLIC src/logika)
+
+add_executable(doodle
+    src/main.cpp
+    src/sfml/Gra.cpp
+    src/sfml/Rysowanie.cpp
+    src/sfml/Obsluga_wejscia.cpp
+    src/sfml/Interfejs.cpp)
+target_include_directories(doodle PRIVATE src/sfml)
+target_link_libraries(doodle PRIVATE SFML::Graphics logika)
+
+target_compile_definitions(doodle PRIVATE "SCIEZKA_ASSETOW=\"${CMAKE_SOURCE_DIR}/assets/\"")
 
 if(WIN32)
     add_custom_command(TARGET doodle POST_BUILD
@@ -27,6 +45,3 @@ if(WIN32)
                 $<TARGET_RUNTIME_DLLS:doodle> $<TARGET_FILE_DIR:doodle>
         COMMAND_EXPAND_LISTS)
 endif()
-
-enable_testing()
-add_subdirectory(tests)

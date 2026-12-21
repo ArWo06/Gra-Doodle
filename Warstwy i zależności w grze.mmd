@@ -1,0 +1,49 @@
+flowchart TB
+    main["main.cpp"]
+
+    subgraph SFML["Warstwa SFML (src/sfml)"]
+        Gra["Gra"]
+        Rysowanie["Rysowanie"]
+        Obsluga["Obsluga_wejscia"]
+    end
+
+    subgraph LOGIKA["Warstwa logiki (src/logika), bez SFML"]
+        Swiat["Swiat"]
+        Generator["Generator_platform"]
+        Kolizje["Kolizje"]
+        Gracz["Gracz"]
+        Platforma["Platforma"]
+        Wektor["Wektor"]
+        Sterowanie["stan_sterowania"]
+    end
+
+    Biblioteka(["Biblioteka SFML"])
+
+    main --> Gra
+    Gra -->|"posiada, woła aktualizuj"| Swiat
+    Gra -->|"posiada, woła rysuj"| Rysowanie
+    Gra -.->|"woła odczytaj"| Obsluga
+    Obsluga -->|"zwraca"| Sterowanie
+    Rysowanie -.->|"tylko odczyt"| Swiat
+
+    Gra -.-> Biblioteka
+    Rysowanie -.-> Biblioteka
+    Obsluga -.-> Biblioteka
+
+    Swiat -->|"posiada"| Gracz
+    Swiat -->|"posiada, unique_ptr"| Platforma
+    Swiat -->|"posiada"| Generator
+    Swiat -.->|"woła statycznie"| Kolizje
+    Generator -->|"tworzy"| Platforma
+    Kolizje -.->|"czyta"| Gracz
+    Kolizje -.->|"czyta"| Platforma
+    Platforma -.->|"parametr reakcji"| Gracz
+    Gracz -.->|"parametr aktualizuj"| Sterowanie
+    Gracz --> Wektor
+    Platforma --> Wektor
+    Generator -.-> Wektor
+
+    classDef sfml fill:#dbeafe,stroke:#2563eb,color:#000
+    classDef logika fill:#dcfce7,stroke:#16a34a,color:#000
+    class Gra,Rysowanie,Obsluga sfml
+    class Swiat,Generator,Kolizje,Gracz,Platforma,Wektor,Sterowanie logika
