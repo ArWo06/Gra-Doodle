@@ -2,6 +2,10 @@
 #include "stale.h"
 #include "Platforma_sprezyna.h"
 #include "Platforma_krucha.h"
+#include "Fabryka_platform.h"
+#include <istream>
+#include <ostream>
+#include <string>
 Generator_platform::Generator_platform(float szerokosc_ekranu, float szerokosc_platformy, float wysokosc_platformy,
                                        float predkosc_skoku, Wektor pozycja_startowa, unsigned int ziarno)
     : szerokosc_ekranu_(szerokosc_ekranu), szerokosc_platformy_(szerokosc_platformy), wysokosc_platformy_(wysokosc_platformy), ostatnie_x_(pozycja_startowa.x), ostatnie_y_(pozycja_startowa.y), los_(ziarno)
@@ -59,26 +63,47 @@ Lista_platform Generator_platform::generuj(float do_y)
         pozycja.x = nowe_x;
         pozycja.y = nowe_y;
 
+        Rodzaj_platformy rodzaj = Rodzaj_platformy::zwykla;
         float los_rodzaju = losuj(0.f, 1.f);
-        std::unique_ptr<Platforma> platforma;
-
         if (los_rodzaju < szansa_sprezyny)
         {
-            platforma = std::make_unique<Platforma_sprezyna>(pozycja, szerokosc_platformy_, wysokosc_platformy_);
+            rodzaj = Rodzaj_platformy::sprezyna;
         }
         else if (los_rodzaju < szansa_sprezyny + szansa_kruchej)
         {
-            platforma = std::make_unique<Platforma_krucha>(pozycja, szerokosc_platformy_, wysokosc_platformy_);
-        }
-        else
-        {
-            platforma = std::make_unique<Platforma>(pozycja, szerokosc_platformy_, wysokosc_platformy_);
+            rodzaj = Rodzaj_platformy::krucha;
         }
 
-        platformy.push_back(std::move(platforma));
+        platformy.push_back(Fabryka_platform::utworz(rodzaj, pozycja, szerokosc_platformy_, wysokosc_platformy_));
 
         ostatnie_x_ = nowe_x;
         ostatnie_y_ = nowe_y;
     }
     return platformy;
+}
+
+void Generator_platform::zapisz(std::ostream& wyjscie) const{
+    wyjscie << "GENERATOR " << ostatnie_x_ << ' ' << ostatnie_y_ << '\n';
+    wyjscie << "LOS " << los_ << '\n';         
+}
+
+bool Generator_platform::wczytaj(std::istream& wejscie){
+    std::string znacznik;
+    float x = 0.f;
+    float y = 0.f;
+    std::mt19937 los;
+
+    wejscie >> znacznik >> x >> y;
+    if (!wejscie || znacznik != "GENERATOR"){
+        return false;
+    }
+    wejscie >> znacznik >> los;
+    if (!wejscie || znacznik != "LOS"){
+        return false;
+    }
+
+    ostatnie_x_ = x;
+    ostatnie_y_ = y;
+    los_ = los;
+    return true;
 }

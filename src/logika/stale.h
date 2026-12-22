@@ -26,3 +26,6 @@ constexpr float szansa_sprezyny = 0.1f;
 constexpr float szansa_kruchej = 0.2f;
 
 constexpr float rozmiar_kratki = 20.f;
+
+constexpr int wersja_zapisu =1;
+constexpr int maks_platform_w_zapisie = 10000;

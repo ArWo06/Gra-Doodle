@@ -1,6 +1,7 @@
 #pragma once
 #include "Wektor.h"
 #include "Stan_sterowania.h"
+#include <iosfwd>
 
 class Gracz {
     private:
@@ -23,5 +24,9 @@ class Gracz {
        Wektor poprzednia_pozycja() const;
 
        void zawin_poziomo(float szerokosc_ekranu);
-};
+        
+       void zapisz(std::ostream& wyjscie) const;
+        bool wczytaj(std::istream& wejscie);
+
+    };
 

@@ -13,7 +13,8 @@ class Interfejs{
     public:
         Interfejs();
 
-        void rysuj_menu(sf::RenderWindow& okno) const;
+        void rysuj_menu(sf::RenderWindow& okno, const std::string& komunikat) const;
+        void rysuj_pauze(sf::RenderWindow& okno, const std::string& komunikat) const;
         void rysuj_wynik(sf::RenderWindow& okno, int wynik) const;
         void rysuj_koniec_gry(sf::RenderWindow& okno, int wynik) const;
 };

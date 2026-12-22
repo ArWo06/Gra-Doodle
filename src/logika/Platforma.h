@@ -1,6 +1,7 @@
 #pragma once
 #include "Wektor.h"
 #include "Rodzaj_platformy.h"
+#include <iosfwd>
 
 class Gracz;
 
@@ -21,4 +22,5 @@ class Platforma {
         Wektor pozycja() const;
         float szerokosc() const;
         float wysokosc() const;
+        void zapisz(std::ostream& wyjscie) const; 
 };

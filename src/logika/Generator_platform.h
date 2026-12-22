@@ -4,7 +4,7 @@
 #include <vector>
 #include <memory>
 #include "Wektor.h"
-
+#include <iosfwd>
 using Lista_platform = std::vector<std::unique_ptr<Platforma>>;
 
 class Generator_platform
@@ -31,4 +31,8 @@ public:
                        unsigned int ziarno);
 
     std::vector<std::unique_ptr<Platforma>> generuj(float do_y);
+    void zapisz(std::ostream& wyjscie) const;
+    bool wczytaj(std::istream& wejscie);
+
+
 };

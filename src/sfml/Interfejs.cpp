@@ -29,14 +29,17 @@ void Interfejs::rysuj_nakladke(sf::RenderWindow &okno) const
     okno.draw(nakladka);
 }
 
-void Interfejs::rysuj_menu(sf::RenderWindow &okno) const
-{
+void Interfejs::rysuj_menu(sf::RenderWindow& okno, const std::string& komunikat) const{
     rysuj_nakladke(okno);
     float srodek = szerokosc_ekranu / 2.f;
-    rysuj_tekst(okno, "DOODLE", 56, srodek, 170.f, sf::Color::White);
-    rysuj_tekst(okno, "Enter - graj", 28, srodek, 320.f, sf::Color::White);
-    rysuj_tekst(okno, "Esc - wyjscie", 28, srodek, 365.f, sf::Color::White);
-    rysuj_tekst(okno, "A / D lub strzalki - ruch", 18, srodek, 540.f, sf::Color(200, 200, 200));
+    rysuj_tekst(okno, "DOODLE", 56, srodek, 150.f, sf::Color::White);
+    rysuj_tekst(okno, "Enter - nowa gra", 28, srodek, 300.f, sf::Color::White);
+    rysuj_tekst(okno, "L - wczytaj zapis", 28, srodek, 345.f, sf::Color::White);
+    rysuj_tekst(okno, "Esc - wyjscie", 28, srodek, 390.f, sf::Color::White);
+    if (!komunikat.empty()){
+        rysuj_tekst(okno, komunikat, 22, srodek, 470.f, sf::Color(255, 220, 120));
+    }
+    rysuj_tekst(okno, "A / D lub strzalki - ruch, P - pauza", 18, srodek, 570.f, sf::Color(200, 200, 200));
 }
 
 void Interfejs::rysuj_wynik(sf::RenderWindow &okno, int wynik) const
@@ -52,4 +55,18 @@ void Interfejs::rysuj_koniec_gry(sf::RenderWindow &okno, int wynik) const
     rysuj_tekst(okno, "Wynik: " + std::to_string(wynik), 30, srodek, 280.f, sf::Color::White);
     rysuj_tekst(okno, "Enter - jeszcze raz", 26, srodek, 360.f, sf::Color::White);
     rysuj_tekst(okno, "Esc - menu", 26, srodek, 400.f, sf::Color::White);
+}
+
+
+void Interfejs::rysuj_pauze(sf::RenderWindow& okno, const std::string& komunikat) const{
+    rysuj_nakladke(okno);
+    float srodek = szerokosc_ekranu / 2.f;
+    rysuj_tekst(okno, "PAUZA", 56, srodek, 150.f, sf::Color::White);
+    rysuj_tekst(okno, "P - wznow", 28, srodek, 280.f, sf::Color::White);
+    rysuj_tekst(okno, "S - zapisz gre", 28, srodek, 325.f, sf::Color::White);
+    rysuj_tekst(okno, "L - wczytaj zapis", 28, srodek, 370.f, sf::Color::White);
+    rysuj_tekst(okno, "Esc - menu", 28, srodek, 415.f, sf::Color::White);
+    if (!komunikat.empty()){
+        rysuj_tekst(okno, komunikat, 22, srodek, 500.f, sf::Color(255, 220, 120));
+    }
 }

@@ -3,7 +3,7 @@
 #include "Platforma.h"
 #include "Generator_platform.h"
 #include "Stan_sterowania.h"
-
+#include <iosfwd>
 class Swiat{
     private:
         Gracz gracz_;
@@ -35,4 +35,7 @@ class Swiat{
             float gorna_krawedz_widoku() const;
             int wynik() const;
             bool koniec_gry() const;
+
+            void zapisz(std::ostream& wyjscie) const;
+            bool wczytaj(std::istream& wejscie);
 };      

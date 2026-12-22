@@ -24,7 +24,9 @@ add_library(logika
     src/logika/Kolizje.cpp
     src/logika/Swiat.cpp
     src/logika/Platforma_krucha.cpp
-    src/logika/Platforma_sprezyna.cpp)
+    src/logika/Platforma_sprezyna.cpp
+    src/logika/Fabryka_platform.cpp
+    src/logika/Zapis_gry.cpp)
 target_include_directories(logika PUBLIC src/logika)
 
 add_executable(doodle
@@ -36,7 +38,9 @@ add_executable(doodle
 target_include_directories(doodle PRIVATE src/sfml)
 target_link_libraries(doodle PRIVATE SFML::Graphics logika)
 
-target_compile_definitions(doodle PRIVATE "SCIEZKA_ASSETOW=\"${CMAKE_SOURCE_DIR}/assets/\"")
+target_compile_definitions(doodle PRIVATE
+    "SCIEZKA_ASSETOW=\"${CMAKE_SOURCE_DIR}/assets/\""
+    "SCIEZKA_ZAPISU=\"${CMAKE_BINARY_DIR}/zapis_gry.txt\"")
 
 if(WIN32)
     add_custom_command(TARGET doodle POST_BUILD

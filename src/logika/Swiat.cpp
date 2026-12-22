@@ -3,7 +3,10 @@
 #include "stale.h"
 #include <cmath>
 #include <utility>
-
+#include "Fabryka_platform.h"
+#include <istream>
+#include <ostream>
+#include <string>
 
 Swiat::Swiat(float szerokosc_ekranu, float wysokosc_ekranu, unsigned int ziarno)
     : gracz_(Wektor{x_gracza_startowego, y_gracza_startowego}, Wektor{0.f, 0.f}, szerokosc_gracza, wysokosc_gracza, predkosc_skoku),
@@ -107,3 +110,76 @@ int Swiat::wynik() const
     return punkty;
 }
 bool Swiat::koniec_gry() const { return koniec_gry_; }
+
+
+
+void Swiat::zapisz(std::ostream& wyjscie) const{
+    wyjscie << "EKRAN " << szerokosc_ekranu_ << ' ' << wysokosc_ekranu_ << '\n';
+    wyjscie << "SWIAT " << gorna_krawedz_widoku_ << ' ' << najwyzsze_y_gracza_ << ' '
+            << poczatkowe_y_gracza_ << ' ' << (koniec_gry_ ? 1 : 0) << '\n';
+
+    gracz_.zapisz(wyjscie);
+    generator_.zapisz(wyjscie);
+
+    wyjscie << "PLATFORMY " << platformy_.size() << '\n';
+    for (const auto& platforma : platformy_){
+        platforma->zapisz(wyjscie);
+    }
+}
+
+bool Swiat::wczytaj(std::istream& wejscie){
+    std::string znacznik;
+
+    float szerokosc = 0.f;
+    float wysokosc = 0.f;
+    wejscie >> znacznik >> szerokosc >> wysokosc;
+    if (!wejscie || znacznik != "EKRAN" || szerokosc != szerokosc_ekranu_ || wysokosc != wysokosc_ekranu_){
+        return false;       // zapis z okna o innych wymiarach
+    }
+
+    float gorna = 0.f;
+    float najwyzsze = 0.f;
+    float poczatkowe = 0.f;
+    int koniec = 0;
+    wejscie >> znacznik >> gorna >> najwyzsze >> poczatkowe >> koniec;
+    if (!wejscie || znacznik != "SWIAT" || (koniec != 0 && koniec != 1)){
+        return false;
+    }
+
+    if (!gracz_.wczytaj(wejscie) || !generator_.wczytaj(wejscie)){
+        return false;
+    }
+
+    int liczba = 0;
+    wejscie >> znacznik >> liczba;
+    if (!wejscie || znacznik != "PLATFORMY" || liczba < 0 || liczba > maks_platform_w_zapisie){
+        return false;
+    }
+
+    Lista_platform nowe;
+    for (int i = 0; i < liczba; ++i){
+        int rodzaj = 0;
+        Wektor pozycja;
+        float szer_platformy = 0.f;
+        float wys_platformy = 0.f;
+
+        wejscie >> rodzaj >> pozycja.x >> pozycja.y >> szer_platformy >> wys_platformy;
+        if (!wejscie || szer_platformy <= 0.f || wys_platformy <= 0.f){
+            return false;
+        }
+
+        std::unique_ptr<Platforma> platforma =
+            Fabryka_platform::utworz(static_cast<Rodzaj_platformy>(rodzaj), pozycja, szer_platformy, wys_platformy);
+        if (!platforma){
+            return false;       // nieznany rodzaj
+        }
+        nowe.push_back(std::move(platforma));
+    }
+
+    platformy_ = std::move(nowe);
+    gorna_krawedz_widoku_ = gorna;
+    najwyzsze_y_gracza_ = najwyzsze;
+    poczatkowe_y_gracza_ = poczatkowe;
+    koniec_gry_ = (koniec == 1);
+    return true;
+}
